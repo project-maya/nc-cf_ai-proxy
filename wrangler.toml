@@ -3,5 +3,5 @@ main = "src/index.js"
 compatibility_date = "2024-01-01"
 
 # Remove account_id from file - it will be set via environment
-# [ai]
-# binding = "AI"
+[ai]
+binding = "AI"
