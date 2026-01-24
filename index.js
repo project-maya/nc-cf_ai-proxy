@@ -1,22 +1,25 @@
 export default {
   async fetch(request, env) {
-    // Check API key from Authorization header
+    // Extract the API token from the Authorization header
     const authHeader = request.headers.get('Authorization');
-    const expectedKey = env.API_KEY; // Set this in Worker settings
+    
+    // Verify the token against your Cloudflare API token
+    const expectedToken = env.CLOUDFLARE_API_TOKEN; // Set in Worker settings
     
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return new Response(JSON.stringify({
-        error: { message: 'Missing API key', type: 'authentication_error' }
+        error: { message: 'Missing API token', type: 'authentication_error' }
       }), { 
         status: 401,
         headers: { 'Content-Type': 'application/json' }
       });
     }
     
-    const providedKey = authHeader.replace('Bearer ', '');
-    if (providedKey !== expectedKey) {
+    const providedToken = authHeader.replace('Bearer ', '');
+    
+    if (providedToken !== expectedToken) {
       return new Response(JSON.stringify({
-        error: { message: 'Invalid API key', type: 'authentication_error' }
+        error: { message: 'Invalid API token', type: 'authentication_error' }
       }), { 
         status: 401,
         headers: { 'Content-Type': 'application/json' }
