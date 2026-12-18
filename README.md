@@ -129,24 +129,28 @@ curl https://your-worker.workers.dev/v1/models \
 
 ## Available Models
 
-| Model | Description |
-|-------|-------------|
-| `gpt-3.5-turbo` | General chat and text tasks |
-| `gpt-4` | Advanced chat and reasoning |
-| `gpt-4-turbo` | Fast advanced model |
-| `gpt-4o` | Latest model with enhanced capabilities |
-| `llama-2-7b` | Llama 2 chat model |
-| `llama-3-8b` | Llama 3 instruct model |
-| `mistral-7b` | Mistral instruct model |
-| `gemma-7b` | Google Gemma model |
-| `translation` | Specialized translation model |
-| `summarize` | Specialized summarization model |
-
-## Limitations
-
-- **No Audio/Speech Generation** - Workers AI doesn't support text-to-speech
-- **No Image/Sticker Generation** - Limited image generation capabilities
-- **Limited Tool Calling** - Basic support only, not full OpenAI function calling
+| Model | Description | Recommended Use Case |
+|-------|-------------|----------------------|
+| `gpt-6-luna` | Fast, efficient model for general chat and high-volume text tasks | General chat, simple queries, low-latency tasks |
+| `claude-sonnet-5.5` | Best value for advanced chat, reasoning, and coding | Advanced reasoning, coding, complex document analysis |
+| `gpt-6.1-terra` | Fast advanced model for visual reasoning and precise tasks | Visual reasoning, precise instructions, computer use |
+| `gemini-4-hydrogen` | High-speed reasoning with agent and coding quality | Agentic workflows, fast coding, real-time tasks |
+| `llama-3.3-70b` | High-performance Llama 3 instruct model (quantized for speed) | Open-source alternative, local-style inference, privacy-focused tasks |
+| `mistral-small-3.1-24b` | Modern Mistral instruct model with enhanced vision | Vision-enabled tasks, general assistance, code review |
+| `gemma-4-26b` | Google Gemma model for efficient, open-weight inference | Efficient inference, specialized lightweight tasks |
+| `gemini-3.8-flash-lite-tts` | Fast, cost-efficient text-to-speech for multilingual support | Audio generation, voiceovers, TTS for apps |
+| `claude-haiku-5.5` | Fast, cost-efficient model for summarization and extraction | Summarization, classification, data extraction, routing |
+| `flux-3.1-image` | Professional text-to-image and editing model with layout control | Image generation, design, marketing assets |
+| `gpt-image-2.6-sunburst` | OpenAI's most capable image generation and editing model | High-quality image creation and complex edits |
+| `gemini-3.8-flash-tts` | Google's flagship text-to-speech model for expressive, natural speech | High-quality, expressive audio generation |
+| `eleven-v3` | ElevenLabs' latest text-to-speech model for highly expressive, natural speech | Premium voice generation, audiobooks, creative projects |
+| `tts-1-hd` | OpenAI's high-definition text-to-speech model producing higher quality audio | High-quality TTS for professional applications |
+| `claude-fable-5.2` | Most capable model for demanding reasoning and long-horizon agentic work | Complex research, multi-step agent workflows, deep analysis |
+| `gpt-6.3-astra` | OpenAI's most capable model for complex reasoning, coding, and document creation | Top-tier reasoning, long-context document generation |
+| `qwen3.8-max` | 2.4T-parameter MoE flagship for professional-grade coding and autonomous work | Large-scale coding projects, autonomous agent tasks |
+| `recraftv4-pro` | High-resolution, art-directed image model for print and production work | High-quality design, print-ready assets, branding |
+| `seedream-5.5` | ByteDance's image generation model with native transparent backgrounds | PNG generation, logo creation, background removal |
+| `grok-4.7` | Frontier reasoning model for coding, agentic tasks, and knowledge work | Advanced coding, knowledge work, tool integration |
 
 ## GitHub Actions Workflow
 
