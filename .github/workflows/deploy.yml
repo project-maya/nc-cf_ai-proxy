@@ -18,6 +18,9 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 18
+
+    - name: Run tests
+      run: node --test
     
     - name: Install Wrangler
       run: npm install -g @cloudflare/wrangler
@@ -28,4 +31,3 @@ jobs:
       env:
         CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        API_KEY: ${{ secrets.CLOUDFLARE_API_TOKEN }} # Use API token as key
