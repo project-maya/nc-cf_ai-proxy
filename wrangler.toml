@@ -3,7 +3,7 @@ main = "build/index.js"
 compatibility_date = "2024-01-01"
 
 [build]
-command = "worker-build --release"
+command = "sh scripts/cloudflare-worker-build.sh"
 
 [ai]
 binding = "AI"

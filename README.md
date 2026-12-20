@@ -70,6 +70,8 @@ npx wrangler deploy
 
 For CI deployment, configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository secrets. The workflow builds pull requests and deploys pushes to `main`.
 
+For Cloudflare Workers Builds, the Wrangler custom build command bootstraps Rust and `worker-build` when they are not already installed. Set the Cloudflare deploy command to `npx wrangler versions upload`; no separate build command is required.
+
 Create a custom `CLOUDFLARE_API_TOKEN` with only:
 
 - **Account / Workers Scripts: Edit**
