@@ -1,6 +1,7 @@
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
 use futures_util::StreamExt;
 use js_sys::{futures::JsFuture, Function, Promise, Reflect};
+use serde::Serialize;
 use serde_json::{json, Value};
 use wasm_bindgen::{JsCast, JsValue};
 use web_sys::ReadableStream;
@@ -25,11 +26,6 @@ struct Model {
 }
 
 const MODELS: &[Model] = &[
-    Model {
-        id: "@cf/meta/llama-3.1-8b-instruct",
-        worker_id: "@cf/meta/llama-3.1-8b-instruct",
-        kind: ModelKind::Chat,
-    },
     Model {
         id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         worker_id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -1127,14 +1123,19 @@ fn ai_run_with_gateway(ai: &Ai, model: &str, input: &Value, gateway_id: &str) ->
     let run = Reflect::get(ai_value, &JsValue::from_str("run"))?
         .dyn_into::<Function>()
         .map_err(Error::from)?;
-    let input = serde_wasm_bindgen::to_value(input)?;
-    let options = serde_wasm_bindgen::to_value(&json!({
+    let input = to_js_value(input)?;
+    let options = to_js_value(&json!({
         "gateway": { "id": gateway_id }
     }))?;
     let output = run
         .call3(ai_value, &JsValue::from_str(model), &input, &options)
         .map_err(Error::from)?;
     output.dyn_into::<Promise>().map_err(Error::from)
+}
+
+fn to_js_value<T: Serialize>(value: &T) -> Result<JsValue> {
+    let serializer = serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true);
+    Ok(value.serialize(&serializer)?)
 }
 
 async fn run_with_gateway(ai: &Ai, model: &str, input: &Value, gateway_id: &str) -> Result<Value> {

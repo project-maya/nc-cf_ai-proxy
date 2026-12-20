@@ -306,6 +306,7 @@ dependencies = [
  "base64",
  "futures-util",
  "js-sys",
+ "serde",
  "serde-wasm-bindgen",
  "serde_json",
  "wasm-bindgen",

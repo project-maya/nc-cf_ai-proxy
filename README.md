@@ -30,7 +30,6 @@ This is an OpenAI-style compatibility layer, not a complete implementation of ev
 
 | Model ID | Task | Workers AI model |
 |---|---|---|
-| `@cf/meta/llama-3.1-8b-instruct` | Chat and completions | `@cf/meta/llama-3.1-8b-instruct` |
 | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Chat and completions | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` |
 | `@cf/openai/gpt-oss-20b` | Chat, completions, Responses | `@cf/openai/gpt-oss-20b` |
 | `@cf/openai/gpt-oss-120b` | Chat, completions, Responses | `@cf/openai/gpt-oss-120b` |
@@ -119,7 +118,7 @@ curl "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "@cf/meta/llama-3.1-8b-instruct",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
