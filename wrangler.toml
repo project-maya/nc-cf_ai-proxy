@@ -10,7 +10,7 @@ binding = "AI"
 remote = true
 
 [vars]
-AI_GATEWAY_ID = "default"
+AI_GATEWAY_ID = "openai-proxy"
 
 [observability.logs]
 enabled = true

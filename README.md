@@ -48,7 +48,7 @@ The `tts-1`, `tts-1-hd`, `whisper-1`, and `dall-e-3` IDs are compatibility alias
 ## Requirements
 
 - Cloudflare account with Workers and Workers AI enabled
-- Cloudflare API token with permission to deploy Workers
+- Cloudflare API token scoped to the account, with **Workers Scripts: Edit** for deployment
 - Rust toolchain with the `wasm32-unknown-unknown` target
 - `worker-build` 0.9+
 - Node.js 20+ (for Wrangler)
@@ -70,6 +70,17 @@ npx wrangler deploy
 
 For CI deployment, configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository secrets. The workflow builds pull requests and deploys pushes to `main`.
 
+Create a custom `CLOUDFLARE_API_TOKEN` with only:
+
+- **Account / Workers Scripts: Edit**
+- Account resource: the account where this Worker is deployed
+
+Set `CLOUDFLARE_ACCOUNT_ID` to that account. Account ID is not an API-token permission.
+
+This is a deployment token used by Wrangler. It does not authenticate requests to the deployed proxy. The Worker `AI` binding is authenticated by Cloudflare internally and does not require an additional Workers AI or AI Gateway permission in `CLOUDFLARE_API_TOKEN`.
+
+`Workers Routes: Edit` is needed only if Wrangler or the Cloudflare dashboard is also configuring a custom route. It is not required to deploy this Worker to its `*.workers.dev` subdomain. AI Gateway configuration is also created separately in the Cloudflare account; the `AI_GATEWAY_ID` value identifies that gateway to the Worker binding.
+
 ## Configuration and authentication
 
 The Worker is implemented in [`src/lib.rs`](src/lib.rs). Wrangler configures the `AI` binding and `AI_GATEWAY_ID` in [`wrangler.toml`](wrangler.toml). The configured Gateway ID must exist in the Cloudflare account; set it to the desired AI Gateway ID before deployment. View request analytics in the Cloudflare dashboard.
@@ -86,7 +97,7 @@ Send that same value in the `Authorization` header:
 Authorization: Bearer <your-proxy-token>
 ```
 
-`PROXY_API_TOKEN` is the bearer secret checked by the Worker. It is separate from `CLOUDFLARE_API_TOKEN`, the Cloudflare API token Wrangler uses to deploy the Worker.
+`PROXY_API_TOKEN` is the bearer secret checked by the Worker. It is separate from `CLOUDFLARE_API_TOKEN`, the Cloudflare API token Wrangler uses to deploy the Worker. Do not send `CLOUDFLARE_API_TOKEN` to `/v1/chat/completions` or any other proxy endpoint.
 
 For local development, run `npx wrangler dev`. The AI binding is remote, so inference requests run on Cloudflare and may incur charges.
 
